@@ -50,9 +50,9 @@ All numbers come from a 2-core Linux machine (4 worker threads), so treat them a
 
 ### Throughput
 
-![Throughput: coarse lock about 30 M/s, per-account locks 9 to 19 M/s, STM 2.8 to 4.7 M/s](docs/images/throughput-vs-locks.png)
+![Throughput: coarse lock 27.5 to 32.5 M/s, per-account locks 9.2 to 18.5 M/s, STM 2.8 to 4.7 M/s](docs/images/throughput-vs-locks.png)
 
-On this workload (each transfer is two integer additions) **STM is 6 to 12 times slower than plain locks**. A mutex around two additions costs almost nothing, while every transaction pays for a snapshot, a read-set, a write-set, boxed values and validation. STM's case is composability and freedom from lock-ordering bugs, not raw speed on tiny critical sections. When the critical section blocks (the deadlock demo yields while holding its locks), STM finished 1.5 to 2 times faster than correctly ordered locks in 5 out of 5 runs.
+On this workload (each transfer is two integer additions) **STM is 6 to 12 times slower than one coarse lock and 3 to 7 times slower than per-account locks**. A mutex around two additions costs almost nothing, while every transaction pays for a snapshot, a read-set, a write-set, boxed values and validation. STM's case is composability and freedom from lock-ordering bugs, not raw speed on tiny critical sections. When the critical section blocks (the deadlock demo yields while holding its locks), STM finished 1.5 to 2.2 times faster than correctly ordered locks in 5 out of 5 runs.
 
 ### Optimization
 
